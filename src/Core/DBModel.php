@@ -96,18 +96,10 @@ abstract class DBModel
         }
         $setString = rtrim($setString, ',');
 
-        // echo '<pre>';
-        // var_dump($setString);
-        // echo '</pre>';
-
         $sql = "UPDATE {$table} SET {$setString} WHERE id = :id";
 
         $stmt = self::prepare($sql);
 
-        // echo '<pre>';
-        // var_dump($data);
-        // echo '</pre>';
-        // $stmt->bindValue(':id', $data['id']);
         foreach ($data as $attribute => $value) {
             $stmt->bindValue(":{$attribute}", $value);
         }

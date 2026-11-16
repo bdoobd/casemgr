@@ -1,3 +1,6 @@
+<?php
+use App\Core\App;
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -20,6 +23,12 @@
             <?php include_once 'assets/blocks/menu.php' ?>
         </header>
         <main>
+            <?php if (App::$app->session->hasFlash('success')): ?>
+                <div class="alert alert-success" role="alert">
+                    <?= App::$app->session->getFlash('success') ?>
+                </div>
+            <?php endif; ?>
+
             {{content}}
         </main>
         <footer>

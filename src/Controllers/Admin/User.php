@@ -20,7 +20,7 @@ class User extends BaseController
     {
         $view = new View($this->route);
 
-        $users = ModelsUser::fetchAllUsersWithRile();
+        $users = ModelsUser::fetchAllUsersWithRole();
         $data = array_map(fn($item) => ShowUserWithRoleDTO::fromArray($item), $users);
 
         $markup = $view->render(['name' => 'Admin User index', 'data' => $data]);
@@ -48,11 +48,10 @@ class User extends BaseController
 
             $user = CreateUserDTO::fromArray($requestData);
 
-            if(ModelsUser::save((array)$user)) {
+            if (ModelsUser::save((array)$user)) {
+                App::$app->session->setFlash('success', 'User created successfully');
                 App::$app->response->redirect('/admin/user/index');
             }
-
-            
         }
 
         $markup = $view->render($viewData);
@@ -80,14 +79,12 @@ class User extends BaseController
 
             $update_user = UpdateUserDTO::fromArray($requestData);
 
-            // echo '<pre>';
-            // var_dump((array)$update_user);
-            // echo '</pre>';
-
             $viewData['formdata'] = $update_user;
 
-            // TODO: Обновить данные пользователя в базе данных
-            ModelsUser::update((array)$update_user);
+            if (ModelsUser::update((array)$update_user)) {
+                App::$app->session->setFlash('success', 'User updated successfully');
+                App::$app->response->redirect('/admin/user/index');
+            }
         }
 
         $markup = $view->render($viewData);
@@ -109,5 +106,22 @@ class User extends BaseController
             }
         }
         return new Response('Change password');
+    }
+
+    public function delete(Request $request): Response
+    {
+        $view = new View($this->route);
+
+        $found = ModelsUser::fetchUserWithRole($this->route['id']);
+
+        if (!$found) {
+            throw new Exception('User not found');
+        }
+
+        $viewData['user'] = ShowUserWithRoleDTO::fromArray($found);
+
+        $markup = $view->render($viewData);
+
+        return new Response($markup);
     }
 }

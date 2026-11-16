@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Core\DBModel;
 use DateTimeImmutable;
+use PDO;
 
 class User extends DBModel
 {
@@ -20,7 +21,7 @@ class User extends DBModel
         return 'users';
     }
 
-    public static function fetchAllUsersWithRile()
+    public static function fetchAllUsersWithRole()
     {
         $table = self::tableName();
 
@@ -30,5 +31,23 @@ class User extends DBModel
                 u.role_id = r.id';
 
         return self::query($sql)->fetchAll();
+    }
+
+    public static function fetchUserWithRole(int $id)
+    {
+        $table = self::tableName();
+
+        $sql = "SELECT u.*, r.role FROM 
+                {$table} as u JOIN
+                roles as r ON 
+                u.role_id = r.id
+                WHERE u.id = :id";
+
+        $stmt = self::prepare($sql);
+        $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+
+        $stmt->execute();
+
+        return $stmt->fetch();
     }
 }

@@ -1,6 +1,9 @@
 <?php
 
-/** @var array $data */ ?>
+/** @var array $data */
+?>
+<!-- TODO: Удвалить после тестов -->
+<script defer src="/assets/js/updateUserData.js"></script>
 <h1>List of users</h1>
 <p class="px-3 text-end"><a href="/admin/user/create" class="btn btn-primary">Create new user</a></p>
 <table class="table table-striped table-hover table-bordered">
@@ -24,7 +27,7 @@
         <td><?= $user->modified ? $user->modified->format('d.m.Y H:i') : 'not modified' ?></td>
         <td><?= $user->role ?></td>
         <td><a href="/admin/user/<?= $user->id ?>/update/">Edit</a></td>
-        <td><a href="/admin/user/delete/<?= $user->id ?>" onclick="return confirm('Are you sure?')">Delete</a></td>
+        <td><a href="/admin/user/<?= $user->id ?>/delete/">Delete</a></td>
       </tr>
     <?php endforeach; ?>
   </tbody>

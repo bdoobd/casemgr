@@ -12,10 +12,12 @@ class App
     public Router $router;
     public Request $request;
     public Response $response;
+    public Session $session;
     public DBC $db;
 
     public function __construct(string $path)
     {
+        $this->session = new Session();    
         self::$app = $this;
         self::$ROOTPATH = $path;
         $this->request = new Request();
