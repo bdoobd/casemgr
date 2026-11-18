@@ -3,7 +3,7 @@
 /** @var array $data */
 ?>
 <!-- TODO: Удвалить после тестов -->
-<script defer src="/assets/js/updateUserData.js"></script>
+<!-- <script defer src="/assets/js/updateUserData.js"></script> -->
 <h1>List of users</h1>
 <p class="px-3 text-end"><a href="/admin/user/create" class="btn btn-primary">Create new user</a></p>
 <table class="table table-striped table-hover table-bordered">

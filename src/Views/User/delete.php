@@ -1,14 +1,11 @@
 <?php
+use App\DTO\ShowUserWithRoleDTO;
 
-use App\Models\Role;
-use App\Models\User;
+/** @var ShowUserWithRoleDTO $user */
 
-/** @var Role $role */
-/** @var User $user */
-
-echo '<pre>';
-var_dump($user);
-echo '</pre>';
+// echo '<pre>';
+// var_dump($user);
+// echo '</pre>';
 ?>
 <h2>Delete user <?= ucfirst($user->username) ?></h2>
 <!-- <script defer src="/assets/js/updateUserData.js"></script> -->
@@ -18,6 +15,8 @@ echo '</pre>';
     <div class="col"><?= $user->modified->format('d.m.Y') ?></div>
 </div>
 <div>
-    <input type="hidden" name="id" id="id" value="<?= $user->id ?>">
-    <button type="submit" name="submit" id="submit">Delete user</button>
+    <form action="" method="post">
+        <input type="hidden" name="id" id="id" value="<?= $user->id ?>">
+        <button type="submit" name="submit" id="submit">Delete user</button>
+    </form>
 </div>

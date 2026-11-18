@@ -4,6 +4,7 @@ namespace App\Core;
 
 use Exception;
 use PDO;
+use PDOException;
 use PDOStatement;
 
 abstract class DBModel
@@ -86,27 +87,27 @@ abstract class DBModel
 
     public static function update(array $data)
     {
-        $table = static::tableName();
-
-        $setString = '';
-        foreach ($data as $attribute => $value) {
-            if ($attribute == 'id')
-                continue;
-            $setString .= "{$attribute} = :{$attribute},";
-        }
-        $setString = rtrim($setString, ',');
-
-        $sql = "UPDATE {$table} SET {$setString} WHERE id = :id";
-
-        $stmt = self::prepare($sql);
-
-        foreach ($data as $attribute => $value) {
-            $stmt->bindValue(":{$attribute}", $value);
-        }
-
         try {
+            $table = static::tableName();
+
+            $setString = '';
+            foreach ($data as $attribute => $value) {
+                if ($attribute == 'id')
+                    continue;
+                $setString .= "{$attribute} = :{$attribute},";
+            }
+            $setString = rtrim($setString, ',');
+
+            $sql = "UPDATE {$table} SET {$setString} WHERE id = :id";
+
+            $stmt = self::prepare($sql);
+
+            foreach ($data as $attribute => $value) {
+                $stmt->bindValue(":{$attribute}", $value);
+            }
+
             $stmt->execute();
-        } catch (Exception $e) {
+        } catch (PDOException $e) {
             // TODO: Выбрость кастомное исключение для отлова на верхнем уровне
             echo '<pre>';
             var_dump($e);
@@ -114,5 +115,22 @@ abstract class DBModel
         }
 
         return true;
+    }
+
+    public static function delete(int $id): void
+    {
+        try {
+            $table = static::tableName();
+
+            $sql = "DELETE FROM {$table} WHERE id = :id";
+        
+            $stmt = self::prepare($sql);
+            $stmt->bindValue(":id", $id);
+            $stmt->execute();
+        } catch (PDOException $e) {
+            echo '<pre>';
+            var_dump($e);
+            echo '</pre>';
+        }
     }
 }
