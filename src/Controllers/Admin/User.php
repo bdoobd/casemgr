@@ -120,8 +120,10 @@ class User extends BaseController
 
         $viewData['user'] = ShowUserWithRoleDTO::fromArray($found);
 
-        if( $request->isPost()) {
+        if ($request->isPost()) {
             $requestData = $request->getRequestBody();
+
+            throw new Exception('Test exception');
 
             if (ModelsUser::delete($requestData['id'])) {
                 App::$app->session->setFlash('success', 'User deleted successfully');

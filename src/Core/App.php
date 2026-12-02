@@ -18,9 +18,12 @@ class App
 
     public function __construct(string $path)
     {
-        $this->session = new Session();    
+        $this->session = new Session();
         self::$app = $this;
         self::$ROOTPATH = $path;
+
+        ErrorHandler::register();
+
         $this->request = new Request();
         $this->response = new Response('');
         $this->router = new Router($this->request);
@@ -30,7 +33,6 @@ class App
 
         $this->db = new DBC();
     }
-
     public function run()
     {
         $uri = $_SERVER['REQUEST_URI'];
