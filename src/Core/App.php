@@ -2,6 +2,7 @@
 
 namespace App\Core;
 
+use App\Core\ErrorHandler;
 use App\Core\Request;
 use App\Core\Session;
 use Dotenv\Dotenv;

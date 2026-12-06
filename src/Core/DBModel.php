@@ -24,7 +24,11 @@ abstract class DBModel
         $table = static::tableName();
 
         $sql = "SELECT * FROM {$table} ORDER BY id ASC";
-        return self::query($sql)->fetchAll();
+        try {
+            return self::query($sql)->fetchAll();
+        } catch (PDOException $e) {
+            throw new Exception('Не удалось выполнить выборку всех данных');
+        }
     }
 
     public static function findOne(array $filter): array|false
@@ -34,21 +38,24 @@ abstract class DBModel
         $attrs = array_keys($filter);
         foreach ($attrs as $attr) {
             if (!property_exists(static::class, $attr)) {
-                throw new Exception('Property not found');
+                throw new Exception('Свойство объекта не найдено, отмена...');
             }
         }
 
         $clause = implode(' AND ', array_map(fn($item) => "$item = :$item", $attrs));
 
         $sql = "SELECT * FROM {$table} WHERE {$clause}";
+        try {
+            $stmt = self::prepare($sql);
+            foreach ($filter as $key => $value) {
+                $stmt->bindValue(":{$key}", $value);
+            }
+            $stmt->execute();
 
-        $stmt = self::prepare($sql);
-        foreach ($filter as $key => $value) {
-            $stmt->bindValue(":{$key}", $value);
+            return $stmt->fetch();
+        } catch (PDOException $e) {
+            throw new Exception('Не удалось выполнить поиск данных, отмена...');
         }
-        $stmt->execute();
-
-        return $stmt->fetch();
     }
 
     public static function save(array $data): bool
@@ -74,11 +81,8 @@ abstract class DBModel
         }
         try {
             $stmt->execute();
-        } catch (Exception $e) {
-            // TODO: Выбрость кастомное исключение для отлова на верхнем уровне
-            echo '<pre>';
-            var_dump($e);
-            echo '</pre>';
+        } catch (PDOException $e) {
+            throw new Exception('Не удалось создать запись');
         }
 
         return true;
@@ -107,10 +111,7 @@ abstract class DBModel
 
             $stmt->execute();
         } catch (PDOException $e) {
-            // TODO: Выбрость кастомное исключение для отлова на верхнем уровне
-            echo '<pre>';
-            var_dump($e);
-            echo '</pre>';
+            throw new Exception('Не удалось обновить запись');
         }
 
         return true;
@@ -122,14 +123,12 @@ abstract class DBModel
             $table = static::tableName();
 
             $sql = "DELETE FROM {$table} WHERE id = :id";
-        
+
             $stmt = self::prepare($sql);
             $stmt->bindValue(":id", $id);
             $stmt->execute();
         } catch (PDOException $e) {
-            echo '<pre>';
-            var_dump($e);
-            echo '</pre>';
+            throw new Exception('Не удалось удалить запись');
         }
 
         return true;
