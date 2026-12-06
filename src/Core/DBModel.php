@@ -84,7 +84,7 @@ abstract class DBModel
         return true;
     }
 
-    public static function update(array $data)
+    public static function update(array $data): bool
     {
         try {
             $table = static::tableName();
@@ -116,7 +116,7 @@ abstract class DBModel
         return true;
     }
 
-    public static function delete(int $id): void
+    public static function delete(int $id): bool
     {
         try {
             $table = static::tableName();
@@ -131,5 +131,7 @@ abstract class DBModel
             var_dump($e);
             echo '</pre>';
         }
+
+        return true;
     }
 }

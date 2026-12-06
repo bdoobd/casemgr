@@ -1,7 +1,7 @@
 FROM php:apache
 
-ARG USER_ID=1000
-ARG GROUP_ID=1000
+ ARG USER_ID=1000
+ ARG GROUP_ID=1000
 
 RUN apt-get update && apt-get upgrade -y && \
     apt-get install -y libzip-dev zip vim git && \
@@ -14,7 +14,7 @@ RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local
 RUN a2enmod rewrite
 COPY apache/000-default.conf /etc/apache2/sites-available/000-default.conf
 
-RUN usermod -u ${USER_ID} www-data && groupmod -g ${GROUP_ID} www-data
+RUN groupmod -g ${GROUP_ID} www-data && usermod -u ${USER_ID} www-data
 
 RUN git config --global --add safe.directory /var/www/html
 

@@ -123,8 +123,6 @@ class User extends BaseController
         if ($request->isPost()) {
             $requestData = $request->getRequestBody();
 
-            throw new Exception('Test exception');
-
             if (ModelsUser::delete($requestData['id'])) {
                 App::$app->session->setFlash('success', 'User deleted successfully');
                 App::$app->response->redirect('/admin/user/index');

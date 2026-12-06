@@ -2,6 +2,7 @@ vendor/
 logs/
 
 .env
+error.log
 
 .DS_*
 ._.DS*
